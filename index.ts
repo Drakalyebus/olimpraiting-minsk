@@ -202,6 +202,24 @@ const olympiads: Olympiad[] = [
         ]
     },
     {
+    name: "Интернет-олимпиада (очный этап)",
+    results: [
+        { name: "Зубко Анна", score: 28 },
+        { name: "Маслюков Артём", score: 21 },
+        { name: "Кивейша Назар", score: 20 },
+        { name: "Анцух Кирилл", score: 19 },
+        { name: "Макаренко София", score: 19 },
+        { name: "Артюгин Михаил", score: 18 },
+        { name: "Шамов Иван", score: 17 },
+        { name: "Кохова Таисия", score: 16 },
+        { name: "Авласенко Елена", score: 15 },
+        { name: "Данилов Тимур", score: 14 },
+        { name: "Злобин Андрей", score: 14 },
+        { name: "Мороз Захар", score: 14 },
+        { name: "Кожемяко Диана", score: 13 }
+    ]
+},
+    {
         name: "Тургор сложный",
         results: [
             { name: "Шутро Альберт", score: 24 },
@@ -251,8 +269,8 @@ const olympiads: Olympiad[] = [
         ]
     }
 ];
-// const res = buildTable(olympiads)
-// console.log(JSON.stringify(res))
+//const res = buildTable(olympiads)
+//console.log(JSON.stringify(res))
 
 const res = cache
 
