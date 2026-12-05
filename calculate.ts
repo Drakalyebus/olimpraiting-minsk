@@ -564,6 +564,7 @@ const olympiads: Olympiad[] = [
             { name: "Мурзин Григорий", score: 37 },
             { name: "Верешня Илья", score: 37 },
             { name: "Долгий Алексей", score: 35 },
+            { name: "Лужанский Тимур", score: 35 },
             { name: "Шарапа Илья", score: 33 },
             { name: "Шамов Иван", score: 33 },
             { name: "Царикевич Лада", score: 32 },
@@ -573,6 +574,7 @@ const olympiads: Olympiad[] = [
             { name: "Мороз Захар", score: 27 },
             { name: "Маслюков Артём", score: 27 },
             { name: "Шашко", score: 25 },
+            { name: "Плониш Ян", score: 22},
             { name: "Кайдак", score: 17 },
             { name: "Луценко Максим", score: 11 },
         ]
