@@ -38,9 +38,9 @@ if (name === null || name === undefined || user === undefined) {
     })
     const scores = achievements.map(a => {
         const olympiad = entries.find(o => o[0] === a.name)![1]
-        return ((olympiad as {results: []}).results[a.place]! as {score: number}).score
+        return [((olympiad as {results: []}).results[a.place]! as {score: number}).score, (olympiad as {results: []}).results.length]
     })
-    const totalAchievements = achievements.map((a, i) => ({...a, predict: predicts[i]!, score: scores[i]!})).sort((a, b) => {
+    const totalAchievements = achievements.map((a, i) => ({...a, predict: predicts[i]!, score: scores[i]![0]!, total: scores[i]![1]})).sort((a, b) => {
         const aCalc = (a.n * a.score) / (a.rawDifficulty * (a.sum + Math.sqrt(a.n * a.sum2 - (a.sum ** 2))))
         const bCalc = (b.n * b.score) / (b.rawDifficulty * (b.sum + Math.sqrt(b.n * b.sum2 - (b.sum ** 2))))
         return bCalc - aCalc
@@ -54,7 +54,7 @@ if (name === null || name === undefined || user === undefined) {
                 <td>${a.name!}</td>
                 <td>${score}</td>
                 <td>${predict}</td>
-                <td>${a.place! + 1}</td>
+                <td>${a.place! + 1}/${a.total!}</td>
                 <td>${(a.difficulty as number * 100).toFixed(0)}%</td>
             </tr>
             `
