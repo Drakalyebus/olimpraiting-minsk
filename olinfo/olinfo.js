@@ -1,4 +1,4 @@
-import { cache } from "../cache.js";
+import { res as cache } from "../calculate.js";
 const params = new URLSearchParams(window.location.search);
 const name = params.get('name');
 const olympiads = cache.olympiads;
