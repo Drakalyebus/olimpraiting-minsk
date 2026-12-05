@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рейтинг</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="parent">
+    <button class="up" id="up">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+        </svg>
+    </button>
+    <div class="header">
+        <div id="part" class="anchor">Участники</div>
+        <div id="olymp" class="anchor">Олимпиады</div>
+    </div>
+    <section>
+        <h1>Рейтинг участников</h1>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Место</th>
+                    <th>Имя</th>
+                    <th>Мощь</th>
+                </tr>
+            </thead>
+            <tbody class="body" id="body">
+                
+            </tbody>
+        </table>
+    </section>
+    <section>
+        <h1>Рейтинг олимпиад</h1>
+        <table class="table">
+            <thead>
+                <th>Место</th>
+                <th>Название</th>
+                <th>Сложность</th>
+            </thead>
+            <tbody class="body" id="body2">
+                
+            </tbody>
+        </table>
+    </section>
+    <script type="module" src="index.js"></script>
+</body>
+</html>

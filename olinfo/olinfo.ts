@@ -1,0 +1,122 @@
+import { cache } from "../cache.js";
+
+const params = new URLSearchParams(window.location.search)
+const name = params.get('name')
+const olympiads = cache.olympiads!
+const olympiad = olympiads[name ?? -1]
+
+const back = document.getElementById('back')!
+const home = document.getElementById('home')!
+
+const backHandler = () => {
+    const rootUrl = new URL('/', window.location.origin);
+    window.location.href = rootUrl.href;
+}
+
+home.onclick = backHandler
+back.onclick = () => {
+    window.history.back()
+}
+if (name === null || name === undefined || olympiad === undefined) {
+    backHandler()
+} else {
+    document.title = name
+    const nameEl = document.getElementById('name')!
+    nameEl.textContent = name
+    const apsEl = document.getElementById('aps')!
+    const difficultyEl = document.getElementById('difficulty')!
+    difficultyEl.textContent = `Сложность: ${(olympiad.difficulty * 100).toFixed(0)}%`
+    const N = (olympiad.results! as []).length
+    const rawDifficulty = olympiad.rawDifficulty!
+    const sum = olympiad.sum!
+    const sum2 = olympiad.sum2!
+    const avgAps = N / (rawDifficulty * (sum + Math.sqrt(N * sum2 - (sum ** 2))));
+    const allUsers = Object.entries(cache.results!) as unknown as [string, number][]
+    apsEl.textContent = `Мощь/балл: ${(avgAps * 100).toFixed(2)}`
+    const body = document.getElementById('body')!
+    const results = olympiad.results! as {name: string, score: number}[]
+    const users = results.map(r => allUsers.find(u => r.name === u[0]))
+    const predicts = users.map(u => {
+        const aura = u![1]
+        const score = (aura * rawDifficulty * (sum + Math.sqrt(N * sum2 - (sum ** 2)))) / N
+        return Math.round(score)
+    })
+    const totalResults = results.map((r, i) => ({...r, name: users[i]![0], aura: users[i]![1], predict: predicts[i]}))
+    // const achievements = entries.map(e => ({name: e[0], place: (e[1] as {results: []}).results.findIndex(r => (r as {name: string}).name === name), n: (e[1] as {results: []}).results.length, difficulty: (e[1] as {difficulty: number}).difficulty, rawDifficulty: (e[1] as {rawDifficulty: number}).rawDifficulty, sum: (e[1] as {sum: number}).sum, sum2: (e[1] as {sum2: number}).sum2})).filter(e => e.place !== -1)
+    // const predicts = achievements.map(a => {
+    //     const difficulty = a.rawDifficulty
+    //     console.log(difficulty)
+    //     const N = a.n
+    //     const sum = a.sum
+    //     const sum2 = a.sum2
+    //     const score = (user * difficulty * (sum + Math.sqrt(N * sum2 - (sum ** 2)))) / N
+    //     return Math.round(score)
+    // })
+    // const scores = achievements.map(a => {
+    //     const olympiad = entries.find(o => o[0] === a.name)![1]
+    //     return ((olympiad as {results: []}).results[a.place]! as {score: number}).score
+    // })
+    // const totalAchievements = achievements.map((a, i) => ({...a, predict: predicts[i]!, score: scores[i]!})).sort((a, b) => {
+    //     const aCalc = (a.n * a.score) / (a.rawDifficulty * (a.sum + Math.sqrt(a.n * a.sum2 - (a.sum ** 2))))
+    //     const bCalc = (b.n * b.score) / (b.rawDifficulty * (b.sum + Math.sqrt(b.n * b.sum2 - (b.sum ** 2))))
+    //     return bCalc - aCalc
+    // })
+    body!.innerHTML = totalResults.map((r, i) => {
+        const predict = r.predict!
+        const score = r.score!
+        const diff = score - predict
+        return `
+            <tr class="user ${diff as number > 0 ? 'green' : (diff === 0 ? 'yellow' : 'red')}">
+                <td>${i + 1}</td>
+                <td>${r.name!}</td>
+                <td>${score}</td>
+                <td>${predict}</td>
+                <td>${(r.aura as number * 100).toFixed(2)}</td>
+            </tr>
+            `
+    }).join('\n')
+    const userEls = Array.from(document.getElementsByClassName('user')) as HTMLDivElement[]
+    userEls.forEach((u, i) => {
+    const url = new URL('/usinfo/', window.location.origin)
+    if (totalResults[i] === undefined) {
+        return
+    }
+    url.searchParams.set('name', totalResults[i].name)
+    const href = url.href
+    u.onclick = () => {
+        window.location.href = href
+    }
+    const up = document.getElementById('up')!
+    const scrollHandler = () => {
+        if (window.scrollY > window.innerHeight) {
+            up!.classList.add('visible')
+        } else {
+            up!.classList.remove('visible')
+        }
+    }
+
+    window.onscroll = scrollHandler
+
+    const upHandler = () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        })
+    }
+
+    upHandler()
+
+    up!.onclick = upHandler
+    })
+}
+
+sessionStorage[`${window.location.pathname}${window.location.search}-scrollY`] ??= window.scrollY.toString()
+
+window.scrollTo({
+    top: +sessionStorage[`${window.location.pathname}${window.location.search}-scrollY`],
+    behavior: 'instant'
+})
+
+window.addEventListener('scroll', () => {
+    sessionStorage[`${window.location.pathname}${window.location.search}-scrollY`] = window.scrollY.toString()
+})

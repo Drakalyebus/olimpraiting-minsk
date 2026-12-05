@@ -1,0 +1,579 @@
+/* Подключаем современный шрифт Inter */
+/* @import url('https://googleapis.com'); */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Oswald:wght@200..700&display=swap');
+
+:root {
+    --bg-color: #f4f6f9;
+    --bg-color-darker: #e2e8f0;
+    --surface-color: #ffffff;
+    --surface-color-darker: #f8fafc;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --separator-blue: lightgray;
+    --button-blue: #eff6ff;
+    --button-blue-darker: #dbeafe;
+
+    --frosted-glass-bg: rgba(255, 255, 255, 0.72);
+    --frosted-glass-blur: blur(12px);
+    --frosted-glass-border: 1px solid rgba(255, 255, 255, 0.8);
+    --frosted-glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+
+    --concave-glass-bg: linear-gradient(
+        180deg,
+        rgba(15, 23, 42, 0.08) 0%,
+        rgba(255, 255, 255, 0.35) 35%,
+        rgba(255, 255, 255, 0.55) 75%,
+        rgba(255, 255, 255, 0.92) 100%
+    );
+
+    /* Внутренние тени: верхний край уходит в тень, нижний — светится */
+    --concave-glass-shadow:
+        inset 0 3px 6px rgba(15, 23, 42, 0.12),
+        inset 0 -2px 4px rgba(255, 255, 255, 0.95),
+        0 1px 2px rgba(255, 255, 255, 0.8);
+
+    /* Тонкая обойма по периметру */
+    --concave-glass-border: 1px solid rgba(148, 163, 184, 0.35);
+    
+    /* Цвета статусов */
+    --green-bg: #ecfdf5;
+    --green-bg-darker: #d1fae5;
+    --green-text: #059669;
+    --green-accent: #10b981;
+
+    --yellow-bg: #fffbeb;
+    --yellow-bg-darker: #fef3c7;
+    --yellow-text: #d97706;
+    --yellow-accent: #f59e0b;
+
+    --red-bg: #fef2f2;
+    --red-bg-darker: #fee2e2;
+    --red-text: #dc2626;
+    --red-accent: #ef4444;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    /* font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; */
+    font-family: 'Oswald';
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Шапка (если решишь добавить туда заголовок) */
+.header {
+    /* width: 100%; */
+    max-width: 800px;
+    text-align: center;
+    position: fixed;
+    padding: 10px;
+    top: 1vh;
+    display: flex;
+    flex-direction: row;
+    justify-content: stretch;
+    align-items: center;
+    border-radius: 20px;
+    background-color: var(--frosted-glass-bg);
+    backdrop-filter: var(--frosted-glass-blur);
+    border: var(--frosted-glass-border);
+    box-shadow: var(--frosted-glass-shadow);
+    z-index: 100;
+    gap: 10px;
+}
+
+/* Основной контейнер таблицы */
+.table {
+    width: 100%;
+    max-width: 800px;
+    border-collapse: collapse;
+    background-color: var(--surface-color);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 
+                0 8px 10px -6px rgba(0, 0, 0, 0.01);
+}
+
+/* Заголовки столбцов */
+.table thead {
+    background-color: #f8fafc;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.table th {
+    padding: 16px 24px;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+}
+
+/* Выравнивание столбцов */
+.table th:first-child,
+.table td:first-child {
+    width: 90px;
+    text-align: center;
+}
+
+.table th:last-child,
+.table td:last-child {
+    text-align: right;
+    width: 150px;
+}
+
+/* Строки таблицы */
+.body tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.body tr:last-child {
+    border-bottom: none;
+}
+.body tr {
+    background-color: var(--surface-color);
+    cursor: pointer;
+}
+.body tr:nth-child(even) {
+    background-color: var(--surface-color-darker);
+}
+.body tr:hover {
+    filter: brightness(0.97);
+}
+
+.table td {
+    padding: 16px 24px;
+    font-size: 0.95rem;
+}
+
+/* Стилизация места (1-й столбец) */
+.body td:first-child {
+    font-weight: 600;
+    color: var(--text-muted);
+    border-right: 1px solid var(--border-color);
+}
+
+/* Стилизация имени (2-й столбец) */
+.body td:nth-child(2) {
+    font-weight: 500;
+}
+
+/* Стилизация очков ауры (3-й столбец) */
+.body td:last-child {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums; /* Чтобы цифры не прыгали по ширине */
+}
+
+/* --- Цветовая индикация (твои классы из JS) --- */
+
+/* Aura > 1 */
+tr.green {
+    background-color: var(--green-bg);
+}
+tr.green td:first-child {
+    box-shadow: inset 4px 0 0 var(--green-accent);
+}
+tr.green td:last-child {
+    color: var(--green-text);
+}
+.table:not(.table3) .body tr.green:has(+ tr:not(.green)) {
+    border-bottom: 5px solid var(--separator-blue);
+}
+.body tr.green:nth-child(even) {
+    background-color: var(--green-bg-darker);
+}
+
+/* Aura === 1 */
+tr.yellow {
+    background-color: var(--yellow-bg);
+}
+tr.yellow td:first-child {
+    box-shadow: inset 4px 0 0 var(--yellow-accent);
+}
+tr.yellow td:last-child {
+    color: var(--yellow-text);
+}
+.table:not(.table3) .body tr.yellow:has(+ tr:not(.yellow)) {
+    border-bottom: 5px solid var(--separator-blue);
+}
+.body tr.yellow:nth-child(even) {
+    background-color: var(--yellow-bg-darker);
+}
+
+/* Aura < 1 */
+tr.red {
+    background-color: var(--red-bg);
+}
+tr.red td:first-child {
+    box-shadow: inset 4px 0 0 var(--red-accent);
+}
+tr.red td:last-child {
+    color: var(--red-text);
+}
+.body tr.red:nth-child(even) {
+    background-color: var(--red-bg-darker);
+}
+
+/* Выделение тройки лидеров */
+.table:not(.table2) .body tr:nth-child(1) td:first-child { color: #eab308; box-shadow: inset 4px 0 0 #eab308; font-weight: 800; }
+.table:not(.table2) .body tr:nth-child(2) td:first-child { color: #64748b; box-shadow: inset 4px 0 0 #64748b; font-weight: 800; }
+.table:not(.table2) .body tr:nth-child(3) td:first-child { color: #b45309; box-shadow: inset 4px 0 0 #b45309; font-weight: 800; }
+
+/* Адаптивность для телефонов */
+@media (max-width: 600px) {
+    body {
+        padding: 20px 10px;
+    }
+    .table th, .table td {
+        padding: 12px 14px;
+        font-size: 0.85rem;
+    }
+}
+
+.up {
+    position: fixed;
+    right: 1vw;
+    bottom: 1vw;
+    transform: translateX(-50%) translateY(-50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.15s ease all;
+    width: 48px;
+    height: 48px;
+    border-radius: 100%;
+    background-color: var(--button-blue);
+    border: 1px solid var(--separator-blue);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 
+                0 8px 10px -6px rgba(0, 0, 0, 0.01);
+    cursor: pointer;
+    padding-top: 3px;
+    z-index: 100;
+}
+.up>* {
+    color: var(--text-main);
+}
+.up:hover {
+    background-color: var(--button-blue-darker);
+}
+.up.visible {
+    pointer-events: all;
+    opacity: 0.5;
+}
+
+section {
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+    padding: 40px;
+    scroll-margin-top: 100px;
+}
+
+.anchor {
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 20px;
+    width: 100%;
+    height: 100%;
+    background-color: var(--frosted-glass-bg);
+    box-shadow: var(--frosted-glass-border);
+    border: var(--frosted-glass-border);
+    transition: 0.15s ease all;
+}
+.anchor:hover {
+    filter: brightness(0.97);
+}
+
+/* .card {
+    width: ;
+} */
+
+/* =========================================
+   Страница профиля участника (usinfo)
+   ========================================= */
+
+body.usinfo {
+    justify-content: center;
+}
+
+/* Основная карточка (чуть шире под 5 столбцов) */
+.card {
+    width: 100%;
+    max-width: 900px;
+    background-color: var(--surface-color);
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05),
+                0 8px 10px -6px rgba(0, 0, 0, 0.01);
+    border: 1px solid var(--border-color);
+}
+
+/* Шапка карточки */
+.card .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card #name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+}
+
+/* Бейдж общей ауры */
+.card #aura {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    background-color: var(--surface-color-darker);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.card #aura.green {
+    background-color: var(--green-bg);
+    color: var(--green-text);
+    border-color: var(--green-bg-darker);
+}
+
+.card #aura.yellow {
+    background-color: var(--yellow-bg);
+    color: var(--yellow-text);
+    border-color: var(--yellow-bg-darker);
+}
+
+.card #aura.red {
+    background-color: var(--red-bg);
+    color: var(--red-text);
+    border-color: var(--red-bg-darker);
+}
+
+/* Таблица олимпиад внутри карточки (.table2) */
+.table2 {
+    max-width: 100%;
+    box-shadow: none;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+/* 1-й столбец: Олимпиада */
+.table2 th:first-child,
+.table2 td:first-child {
+    width: auto;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* 2-й, 3-й и 4-й столбцы: Балл | Прогноз | Место */
+.table2 th:nth-child(2),
+.table2 td:nth-child(2),
+.table2 th:nth-child(3),
+.table2 td:nth-child(3),
+.table2 th:nth-child(4),
+.table2 td:nth-child(4) {
+    text-align: center;
+    width: 115px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Визуально приглушаем «Прогноз» (3-й столбец), чтобы он не спорил с реальным «Баллом» */
+.table2 td:nth-child(3) {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* 5-й столбец: Сложность */
+.table2 th:last-child,
+.table2 td:last-child {
+    text-align: right;
+    width: 130px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Сбрасываем стили топ-3 с главной таблицы */
+/* .table2 .body tr:nth-child(1) td:first-child,
+.table2 .body tr:nth-child(2) td:first-child,
+.table2 .body tr:nth-child(3) td:first-child {
+    color: var(--text-main);
+    font-size: 0.95rem;
+    font-weight: 600;
+} */
+
+/* Адаптив для экранов поменьше */
+@media (max-width: 720px) {
+    .card {
+        padding: 20px 16px;
+        border-radius: 16px;
+    }
+
+    .card .top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .card #name {
+        font-size: 1.25rem;
+    }
+
+    /* Плавный горизонтальный скролл для 5 столбцов на узких экранах */
+    .table2 {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+.just {
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+    gap: 10px;
+}
+.back {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    padding-top: 3px;
+    cursor: pointer;
+}
+
+/* =========================================
+   Страница конкретной олимпиады (olympiad-page)
+   ========================================= */
+
+body.olympiad-page section {
+    width: 100%;
+    max-width: 900px;
+}
+
+/* Заголовок олимпиады */
+body.olympiad-page #name {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+}
+
+/* Контейнер с плашками метрик */
+.subheader {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+/* Карточки-плашки статистики ("Аура/балл", "Сложность") */
+.subheader .stat {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+}
+
+/* Таблица результатов олимпиады на 5 столбцов (.table3) */
+.table3 {
+    max-width: 100%;
+}
+
+/* 1-й столбец: Место (сохраняем медали с главной таблицы) */
+.table3 th:first-child,
+.table3 td:first-child {
+    width: 80px;
+    text-align: center;
+}
+
+/* 2-й столбец: Имя */
+.table3 th:nth-child(2),
+.table3 td:nth-child(2) {
+    width: auto;
+    text-align: left;
+    font-weight: 600;
+}
+
+/* 3-й и 4-й столбцы: Балл | Прогноз */
+.table3 th:nth-child(3),
+.table3 td:nth-child(3),
+.table3 th:nth-child(4),
+.table3 td:nth-child(4) {
+    width: 115px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Выделяем реальный балл и приглушаем прогноз */
+.table3 td:nth-child(3) {
+    font-weight: 700;
+}
+
+.table3 td:nth-child(4) {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* 5-й столбец: Сложность / вклад в ауру */
+.table3 th:last-child,
+.table3 td:last-child {
+    width: 130px;
+    text-align: right;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Адаптив для телефонов */
+@media (max-width: 720px) {
+    body.olympiad-page #name {
+        font-size: 1.45rem;
+    }
+
+    .subheader {
+        gap: 8px;
+    }
+
+    .subheader .stat {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
+
+    .table3 {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
