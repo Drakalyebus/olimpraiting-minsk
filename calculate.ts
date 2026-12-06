@@ -86,14 +86,14 @@ function buildTable(olympiads: Olympiad[]) {
                 //const predict = (aura * difficulty * (sum + Math.sqrt(N * sum2 - (sum ** 2)))) / N
                 //const currentWeight = (achievement.olympiad.sumAura - aura!) / (achievement.olympiad.n! - 1)
                 const currentWeight = ((achievement.olympiad.sumAura - aura!) / (achievement.olympiad.n! - 1))
-                sumAura += currentAura * currentWeight
+                sumAura += Math.log1p(currentAura) * currentWeight
                 sumWeights += currentWeight
             }
             //const currentAvg = Object.values(results).reduce((a, b) => a + b, 0) / names.length
             //const currentDev = Math.sqrt(Object.values(results).reduce((a, b) => a + (b - currentAvg) ** 2, 0) / names.length)
             // const avgAura = (sumAura + (currentAvg - currentDev * priorRate) * defWeight) / (achievements.length + defWeight)
             //const avgAura = sumAura / (sumWeights + (allNames.length / olympiads.length - 1) * bayesRate)
-            const avgAura = sumAura / (sumWeights + 1 * bayesRate)
+            const avgAura = Math.expm1(sumAura / (sumWeights + 1 * bayesRate))
             const error = avgAura - aura!
             sumError += error * error
             //results[name]! += error * rate
