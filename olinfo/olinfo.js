@@ -29,7 +29,7 @@ else {
     const sum2 = olympiad.sum2;
     const avgAps = N / (rawDifficulty * (sum + Math.sqrt(N * sum2 - (sum ** 2))));
     const allUsers = Object.entries(cache.results);
-    apsEl.textContent = `Мощь/балл: ${(avgAps * 100).toFixed(2)}`;
+    apsEl.textContent = `Мощь/балл: ${(avgAps * 100).toFixed(1)}`;
     const body = document.getElementById('body');
     const results = olympiad.results;
     const users = results.map(r => allUsers.find(u => r.name === u[0]));
@@ -70,7 +70,7 @@ else {
                 <td>${r.name}</td>
                 <td>${score}</td>
                 <td>${predict}</td>
-                <td>${(r.aura * 100).toFixed(2)}</td>
+                <td>${Math.round(r.aura * 100)}</td>
             </tr>
             `;
     }).join('\n');

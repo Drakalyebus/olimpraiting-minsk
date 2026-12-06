@@ -25,7 +25,7 @@ if (name === null || name === undefined || user === undefined) {
     const nameEl = document.getElementById('name')!
     nameEl.textContent = `${name} #${totalPlace}`
     const auraEl = document.getElementById('aura')!
-    auraEl.textContent = ((user as number) * 100).toFixed(2)
+    auraEl.textContent = Math.round((user as number) * 100).toString()
     const body = document.getElementById('body')!
     const entries = Object.entries(cache.olympiads!)
     const achievements = entries.map(e => ({name: e[0], place: (e[1] as {results: []}).results.findIndex(r => (r as {name: string}).name === name), n: (e[1] as {results: []}).results.length, difficulty: (e[1] as {difficulty: number}).difficulty, rawDifficulty: (e[1] as {rawDifficulty: number}).rawDifficulty, sum: (e[1] as {sum: number}).sum, sum2: (e[1] as {sum2: number}).sum2})).filter(e => e.place !== -1)

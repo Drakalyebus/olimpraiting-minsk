@@ -32,7 +32,7 @@ if (name === null || name === undefined || olympiad === undefined) {
     const sum2 = olympiad.sum2!
     const avgAps = N / (rawDifficulty * (sum + Math.sqrt(N * sum2 - (sum ** 2))));
     const allUsers = Object.entries(cache.results!) as unknown as [string, number][]
-    apsEl.textContent = `Мощь/балл: ${(avgAps * 100).toFixed(2)}`
+    apsEl.textContent = `Мощь/балл: ${(avgAps * 100).toFixed(1)}`
     const body = document.getElementById('body')!
     const results = olympiad.results! as {name: string, score: number}[]
     const users = results.map(r => allUsers.find(u => r.name === u[0]))
@@ -73,7 +73,7 @@ if (name === null || name === undefined || olympiad === undefined) {
                 <td>${r.name!}</td>
                 <td>${score}</td>
                 <td>${predict}</td>
-                <td>${(r.aura as number * 100).toFixed(2)}</td>
+                <td>${Math.round(r.aura as number * 100)}</td>
             </tr>
             `
     }).join('\n')

@@ -13,7 +13,7 @@ body.innerHTML = entries.map(([name, aura], i) => {
     <tr class="user ${aura > 1 ? 'green' : (aura === 1 ? 'yellow' : 'red')}">
         <td>${i + 1}</td>
         <td>${name}</td>
-        <td>${(aura * 100).toFixed(2)}</td>
+        <td>${Math.round(aura * 100)}</td>
     </tr>
     `;
 }).join('\n');

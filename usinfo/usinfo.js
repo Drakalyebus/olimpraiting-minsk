@@ -22,7 +22,7 @@ else {
     const nameEl = document.getElementById('name');
     nameEl.textContent = `${name} #${totalPlace}`;
     const auraEl = document.getElementById('aura');
-    auraEl.textContent = (user * 100).toFixed(2);
+    auraEl.textContent = Math.round(user * 100).toString();
     const body = document.getElementById('body');
     const entries = Object.entries(cache.olympiads);
     const achievements = entries.map(e => ({ name: e[0], place: e[1].results.findIndex(r => r.name === name), n: e[1].results.length, difficulty: e[1].difficulty, rawDifficulty: e[1].rawDifficulty, sum: e[1].sum, sum2: e[1].sum2 })).filter(e => e.place !== -1);
