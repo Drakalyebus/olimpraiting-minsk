@@ -85,7 +85,7 @@ function buildTable(olympiads: Olympiad[]) {
                 //const stdDev = Math.sqrt(N * sum2 - sum * sum) / N
                 //const predict = (aura * difficulty * (sum + Math.sqrt(N * sum2 - (sum ** 2)))) / N
                 //const currentWeight = (achievement.olympiad.sumAura - aura!) / (achievement.olympiad.n! - 1)
-                const currentWeight = ((achievement.olympiad.sumAura - aura!) / (achievement.olympiad.n! - 1))
+                const currentWeight = ((achievement.olympiad.sumAura - aura!) / (achievement.olympiad.n! - 1)) //((achievement.olympiad.sumAura - aura!) / (achievement.olympiad.n! - 1))
                 sumAura += Math.log1p(currentAura) * currentWeight
                 sumWeights += currentWeight
             }
@@ -133,7 +133,7 @@ function buildTable(olympiads: Olympiad[]) {
 
 const olympiads: Olympiad[] = [
     {
-        name: "Мини олимпиада",
+        name: "Мини олимпиада (41)",
         results: [
             { name: "Зубко Анна", score: 29 },
             { name: "Числов Дмитрий", score: 29 },
@@ -151,7 +151,7 @@ const olympiads: Olympiad[] = [
         ]
     },
     {
-        name: "Школьная",
+        name: "Школьная (41)",
         results: [
             { name: "Маркевич Андрей", score: 22 },
             { name: "Шулейко Георгий", score: 18 },
@@ -215,6 +215,22 @@ const olympiads: Olympiad[] = [
     //         { name: "Власова Диана", score: 2.2 },
     //     ]
     // },
+    {
+        name: "Школьная (50)",
+        results: [
+            { name: "Маслюков Артём", score: 30 },
+{ name: "Злобин Андрей", score: 30 },
+{ name: "Шамов Иван", score: 30 },
+{ name: "Кивейша Назар", score: 30 },
+{ name: "Кохова Таисия", score: 30 },
+{ name: "Якута Нина", score: 30 },
+{ name: "Верешня Илья", score: 30 },
+{ name: "Немченко Вадим", score: 30 },
+{ name: "Артюгин Михаил", score: 29 },
+{ name: "Воронович Фёдор", score: 27 }
+
+        ]
+    },
     {
     name: "Тургор базовый",
     results: [
