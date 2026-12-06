@@ -580,7 +580,7 @@ const olympiads = [
             { name: "Маслюков Артём", score: 27 },
             { name: "Шашко Филипп", score: 25 },
             { name: "Плониш Ян", score: 22 },
-            { name: "Кайдак", score: 17 },
+            { name: "Кайдак Михаил", score: 17 },
             { name: "Луценко Максим", score: 11 },
         ]
     }
