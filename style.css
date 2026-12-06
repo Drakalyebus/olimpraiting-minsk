@@ -519,7 +519,7 @@ body.olympiad-page #name {
     font-weight: 800;
     color: var(--text-main);
     letter-spacing: -0.02em;
-    margin-bottom: 16px;
+    /* margin-bottom: 16px; */
 }
 
 /* Контейнер с плашками метрик */
