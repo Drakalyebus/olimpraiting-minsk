@@ -311,7 +311,7 @@ const olympiads: Olympiad[] = [
         { name: "Рытик Яна", score: 2 },
         { name: "Шевченко Николай", score: 2 },
         { name: "Артемчик Андрей", score: 1.5 },
-        { name: "Афоненко Артем", score: 1.5 },
+        { name: "Афоненко Артём", score: 1.5 },
         { name: "Волкова Мария", score: 1.5 },
         { name: "Довнар Ева", score: 1.5 },
         { name: "Кривоносова Эмилия", score: 1.5 },
