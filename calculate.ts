@@ -109,8 +109,8 @@ function buildTable(olympiads: Olympiad[]) {
         for (let name in results) {
             results[name]! /= avgAura
         }
-        if (Math.abs(sumError - lastError) < 1e-10) {
-            console.log(epoch)
+        if (Math.abs(sumError - lastError) < 1e-16) {
+            //console.log(sumError)
             break
         }
         lastError = sumError
