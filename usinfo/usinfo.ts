@@ -21,8 +21,9 @@ if (name === null || name === undefined || user === undefined) {
     backHandler()
 } else {
     document.title = name
+    const totalPlace = Object.values(cache.results).indexOf(user) + 1
     const nameEl = document.getElementById('name')!
-    nameEl.textContent = name
+    nameEl.textContent = `${name} #${totalPlace}`
     const auraEl = document.getElementById('aura')!
     auraEl.textContent = ((user as number) * 100).toFixed(2)
     const body = document.getElementById('body')!
@@ -61,16 +62,16 @@ if (name === null || name === undefined || user === undefined) {
     }).join('\n')
     const olympiadEls = Array.from(document.getElementsByClassName('olympiad')) as HTMLDivElement[]
     olympiadEls.forEach((o, i) => {
-    const url = new URL('/olinfo/', window.location.origin)
-    if (totalAchievements[i] === undefined) {
-        return
-    }
-    url.searchParams.set('name', totalAchievements[i].name)
-    const href = url.href
-    o.onclick = () => {
-        window.location.href = href
-    }
-})
+        const url = new URL('/olinfo/', window.location.origin)
+        if (totalAchievements[i] === undefined) {
+            return
+        }
+        url.searchParams.set('name', totalAchievements[i].name)
+        const href = url.href
+        o.onclick = () => {
+            window.location.href = href
+        }
+    })
 }
 
 sessionStorage[`${window.location.pathname}${window.location.search}-scrollY`] ??= window.scrollY.toString()

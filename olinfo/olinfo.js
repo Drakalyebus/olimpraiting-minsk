@@ -58,10 +58,12 @@ else {
     //     const bCalc = (b.n * b.score) / (b.rawDifficulty * (b.sum + Math.sqrt(b.n * b.sum2 - (b.sum ** 2))))
     //     return bCalc - aCalc
     // })
+    const allNames = [];
     body.innerHTML = totalResults.map((r, i) => {
         const predict = r.predict;
         const score = r.score;
         const diff = score - predict;
+        allNames.push(r.name);
         return `
             <tr class="user ${diff > 0 ? 'green' : (diff === 0 ? 'yellow' : 'red')}">
                 <td>${i + 1}</td>
@@ -83,25 +85,64 @@ else {
         u.onclick = () => {
             window.location.href = href;
         };
-        const up = document.getElementById('up');
-        const scrollHandler = () => {
-            if (window.scrollY > window.innerHeight) {
-                up.classList.add('visible');
-            }
-            else {
-                up.classList.remove('visible');
-            }
-        };
-        window.onscroll = scrollHandler;
-        const upHandler = () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        };
-        upHandler();
-        up.onclick = upHandler;
     });
+    const search = document.getElementById('search');
+    let searched = [];
+    const searchHandler = (value) => {
+        searched.forEach(s => {
+            s.classList.remove('searched');
+        });
+        searched = [];
+        const req = value.toLowerCase().trim();
+        if (req === '') {
+            return;
+        }
+        const possibleName = allNames.filter(n => n.toLowerCase().includes(req));
+        console.log(possibleName);
+        const bestMatch = possibleName[0];
+        if (bestMatch === undefined) {
+            return;
+        }
+        const index = allNames.indexOf(bestMatch);
+        const el = userEls[index];
+        el.scrollIntoView({
+            behavior: 'instant',
+            block: 'center'
+        });
+        const els = possibleName.map(n => userEls[allNames.indexOf(n)]);
+        searched = els;
+        els.forEach(e => {
+            e.classList.add('searched');
+        });
+    };
+    search.value = '';
+    search.oninput = (e) => {
+        searchHandler(e.target.value);
+    };
+    search.onfocus = (e) => {
+        searchHandler(e.target.value);
+    };
+    search.onblur = () => {
+        searchHandler('');
+    };
+    const up = document.getElementById('up');
+    const scrollHandler = () => {
+        if (window.scrollY > window.innerHeight) {
+            up.classList.add('visible');
+        }
+        else {
+            up.classList.remove('visible');
+        }
+    };
+    window.onscroll = scrollHandler;
+    const upHandler = () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    };
+    upHandler();
+    up.onclick = upHandler;
 }
 sessionStorage[`${window.location.pathname}${window.location.search}-scrollY`] ??= window.scrollY.toString();
 window.scrollTo({

@@ -8,8 +8,10 @@ import { res } from "./calculate.js"
 //const parent = document.getElementById('parent')
 const body = document.getElementById('body')
 const up = document.getElementById('up')
+const allNames: string[] = []
 const entries = Object.entries(res.results)
 body!.innerHTML = entries.map(([name, aura], i) => {
+    allNames.push(name!)
     return `
     <tr class="user ${aura as number > 1 ? 'green' : (aura === 1 ? 'yellow' : 'red')}">
         <td>${i + 1}</td>
@@ -54,6 +56,47 @@ olympiadEls.forEach((o, i) => {
         window.location.href = href
     }
 })
+
+const search = document.getElementById('search')! as HTMLInputElement
+
+let searched: (HTMLDivElement | undefined)[] = []
+
+const searchHandler = (value: string) => {
+    searched.forEach(s => {
+        s!.classList.remove('searched')
+    })
+    searched = []
+    const req = value.toLowerCase().trim()
+    if (req === '') {
+        return
+    }
+    const possibleName = allNames.filter(n => n.toLowerCase().includes(req))
+    const bestMatch = possibleName[0]
+    if (bestMatch === undefined) {
+        return
+    }
+    const index = allNames.indexOf(bestMatch)
+    const el = users[index]!
+    el.scrollIntoView({
+        behavior: 'instant',
+        block: 'center'
+    })
+    const els = possibleName.map(n => users[allNames.indexOf(n)])
+    searched = els
+    els.forEach(e => {
+        e!.classList.add('searched')
+    })
+}
+search.value = ''
+search.oninput = (e) => {
+    searchHandler((e.target as HTMLInputElement).value)
+}
+search.onfocus = (e) => {
+    searchHandler((e.target as HTMLInputElement).value)
+}
+search.onblur = () => {
+    searchHandler('')
+}
 
 const scrollHandler = () => {
     if (window.scrollY > window.innerHeight) {

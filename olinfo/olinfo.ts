@@ -61,10 +61,12 @@ if (name === null || name === undefined || olympiad === undefined) {
     //     const bCalc = (b.n * b.score) / (b.rawDifficulty * (b.sum + Math.sqrt(b.n * b.sum2 - (b.sum ** 2))))
     //     return bCalc - aCalc
     // })
+    const allNames: string[] = []
     body!.innerHTML = totalResults.map((r, i) => {
         const predict = r.predict!
         const score = r.score!
         const diff = score - predict
+        allNames.push(r.name!)
         return `
             <tr class="user ${diff as number > 0 ? 'green' : (diff === 0 ? 'yellow' : 'red')}">
                 <td>${i + 1}</td>
@@ -77,15 +79,59 @@ if (name === null || name === undefined || olympiad === undefined) {
     }).join('\n')
     const userEls = Array.from(document.getElementsByClassName('user')) as HTMLDivElement[]
     userEls.forEach((u, i) => {
-    const url = new URL('/usinfo/', window.location.origin)
-    if (totalResults[i] === undefined) {
-        return
+        const url = new URL('/usinfo/', window.location.origin)
+        if (totalResults[i] === undefined) {
+            return
+        }
+        url.searchParams.set('name', totalResults[i].name)
+        const href = url.href
+        u.onclick = () => {
+            window.location.href = href
+        }
+    })
+    
+    const search = document.getElementById('search')! as HTMLInputElement
+
+    let searched: (HTMLDivElement | undefined)[] = []
+
+    const searchHandler = (value: string) => {
+        searched.forEach(s => {
+            s!.classList.remove('searched')
+        })
+        searched = []
+        const req = value.toLowerCase().trim()
+        if (req === '') {
+            return
+        }
+        const possibleName = allNames.filter(n => n.toLowerCase().includes(req))
+        console.log(possibleName)
+        const bestMatch = possibleName[0]
+        if (bestMatch === undefined) {
+            return
+        }
+        const index = allNames.indexOf(bestMatch)
+        const el = userEls[index]!
+        el.scrollIntoView({
+            behavior: 'instant',
+            block: 'center'
+        })
+        const els = possibleName.map(n => userEls[allNames.indexOf(n)])
+        searched = els
+        els.forEach(e => {
+            e!.classList.add('searched')
+        })
     }
-    url.searchParams.set('name', totalResults[i].name)
-    const href = url.href
-    u.onclick = () => {
-        window.location.href = href
+    search.value = ''
+    search.oninput = (e) => {
+        searchHandler((e.target as HTMLInputElement).value)
     }
+    search.onfocus = (e) => {
+        searchHandler((e.target as HTMLInputElement).value)
+    }
+    search.onblur = () => {
+        searchHandler('')
+    }
+
     const up = document.getElementById('up')!
     const scrollHandler = () => {
         if (window.scrollY > window.innerHeight) {
@@ -107,7 +153,6 @@ if (name === null || name === undefined || olympiad === undefined) {
     upHandler()
 
     up!.onclick = upHandler
-    })
 }
 
 sessionStorage[`${window.location.pathname}${window.location.search}-scrollY`] ??= window.scrollY.toString()

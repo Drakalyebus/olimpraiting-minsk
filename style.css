@@ -51,6 +51,12 @@
     --red-bg-darker: #fee2e2;
     --red-text: #dc2626;
     --red-accent: #ef4444;
+
+    --blue-bg: #eff6ff;
+    --blue-bg-darker: #dbeafe;
+    --blue-text: #2563eb;
+    --blue-accent: #3b82f6;
+
 }
 
 * {
@@ -71,7 +77,6 @@ body {
     min-height: 100vh;
 }
 
-/* Шапка (если решишь добавить туда заголовок) */
 .header {
     /* width: 100%; */
     max-width: 800px;
@@ -80,8 +85,8 @@ body {
     padding: 10px;
     top: 1vh;
     display: flex;
-    flex-direction: row;
-    justify-content: stretch;
+    flex-direction: column;
+    justify-content: start;
     align-items: center;
     border-radius: 20px;
     background-color: var(--frosted-glass-bg);
@@ -90,6 +95,21 @@ body {
     box-shadow: var(--frosted-glass-shadow);
     z-index: 100;
     gap: 10px;
+    transform: translateY(calc(-100% + 16px));
+    transition: 0.3s ease all;
+}
+/* .header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 55vh;
+    background: transparent;
+    pointer-events: all;
+} */
+.header:hover, .header:focus-within {
+    transform: translateY(0);
 }
 
 /* Основной контейнер таблицы */
@@ -99,7 +119,7 @@ body {
     border-collapse: collapse;
     background-color: var(--surface-color);
     border-radius: 16px;
-    overflow: hidden;
+    overflow: clip;
     box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 
                 0 8px 10px -6px rgba(0, 0, 0, 0.01);
 }
@@ -226,6 +246,19 @@ tr.red td:last-child {
     background-color: var(--red-bg-darker);
 }
 
+tr.searched {
+    background-color: var(--blue-bg);
+}
+tr.searched td:first-child {
+    box-shadow: inset 4px 0 0 var(--blue-accent);
+}
+tr.searched td:last-child {
+    color: var(--blue-text);
+}
+.body tr.searched:nth-child(even) {
+    background-color: var(--blue-bg-darker);
+}
+
 /* Выделение тройки лидеров */
 .table:not(.table2) .body tr:nth-child(1) td:first-child { color: #eab308; box-shadow: inset 4px 0 0 #eab308; font-weight: 800; }
 .table:not(.table2) .body tr:nth-child(2) td:first-child { color: #64748b; box-shadow: inset 4px 0 0 #64748b; font-weight: 800; }
@@ -282,7 +315,13 @@ section {
     padding: 40px;
     scroll-margin-top: 100px;
 }
-
+.anchors {
+    width: 100%;
+    display: flex;
+    justify-content: stretch;
+    align-items: center;
+    gap: 10px;
+}
 .anchor {
     cursor: pointer;
     padding: 10px;
@@ -290,9 +329,10 @@ section {
     width: 100%;
     height: 100%;
     background-color: var(--frosted-glass-bg);
-    box-shadow: var(--frosted-glass-border);
+    box-shadow: var(--frosted-glass-shadow);
     border: var(--frosted-glass-border);
     transition: 0.15s ease all;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
 }
 .anchor:hover {
     filter: brightness(0.97);
@@ -487,24 +527,63 @@ body.olympiad-page #name {
     display: flex;
     flex-wrap: nowrap;
     justify-content: center;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 24px;
+    align-items: stretch;
+    gap: 10px;
+    /* margin-bottom: 24px; */
 }
 
 /* Карточки-плашки статистики ("Аура/балл", "Сложность") */
 .subheader .stat {
-    display: inline-flex;
     align-items: center;
     padding: 8px 16px;
-    background-color: var(--surface-color);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
+    background-color: var(--frosted-glass-bg);
+    backdrop-filter: var(--frosted-glass-blur);
+    border: var(--frosted-glass-border);
+    border-radius: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
     font-size: 0.9rem;
     font-weight: 600;
     color: var(--text-main);
     font-variant-numeric: tabular-nums;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    box-shadow: var(--frosted-glass-shadow);
+}
+.stats {
+    display: flex;
+    justify-content: start;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+.cool {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 20px;
+    /* height: 100%; */
+    background-color: var(--frosted-glass-bg);
+    backdrop-filter: var(--frosted-glass-blur);
+    box-shadow: var(--frosted-glass-shadow);
+    border: var(--frosted-glass-border);
+}
+.round {
+    aspect-ratio: 1;
+    border-radius: 100%;
+    border: var(--frosted-glass-border);
+    background-color: var(--frosted-glass-bg);
+    backdrop-filter: var(--frosted-glass-blur);
+    box-shadow: var(--frosted-glass-shadow);
+    width: 48px;
+    transition: 0.15s ease all;
+}
+.round:hover {
+    filter: brightness(0.97);
 }
 
 /* Таблица результатов олимпиады на 5 столбцов (.table3) */
@@ -576,4 +655,41 @@ body.olympiad-page #name {
         overflow-x: auto;
         white-space: nowrap;
     }
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 10px 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-main);
+    background-color: var(--frosted-glass-bg);
+    backdrop-filter: var(--frosted-glass-blur);
+    border: var(--frosted-glass-border);
+    border-radius: 20px;
+    outline: none;
+    box-shadow: var(--frosted-glass-shadow);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="text"]::placeholder {
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+input[type="text"]:hover {
+    border-color: var(--separator-blue, #cbd5e1);
+}
+
+input[type="text"]:focus {
+    border-color: var(--button-blue, #2563eb);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14)
+}
+
+.fixed {
+    position: fixed;
+    max-width: 500px;
+    top: 1vh;
+    z-index: 100;
 }

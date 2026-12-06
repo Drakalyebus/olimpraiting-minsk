@@ -18,8 +18,9 @@ if (name === null || name === undefined || user === undefined) {
 }
 else {
     document.title = name;
+    const totalPlace = Object.values(cache.results).indexOf(user) + 1;
     const nameEl = document.getElementById('name');
-    nameEl.textContent = name;
+    nameEl.textContent = `${name} #${totalPlace}`;
     const auraEl = document.getElementById('aura');
     auraEl.textContent = (user * 100).toFixed(2);
     const body = document.getElementById('body');
