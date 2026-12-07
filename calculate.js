@@ -13,7 +13,7 @@ function buildTable(olympiads) {
     const results = Object.fromEntries(names.map(name => [name, 1]));
     const epochs = 1000000;
     const rate = 0.1;
-    const newOlympiads = olympiads.map(o => ({ ...o, results: o.results.sort((a, b) => b.score - a.score), newSum: 0, difficulty: 0.5, sum: 0, sum2: 0, sumAura: 0, denom: 0, n: 0 }));
+    const newOlympiads = olympiads.map(o => ({ ...o, results: o.results.sort((a, b) => b.score - a.score), newSum: 0, difficulty: 0.5, sum: 0, sum2: 0, displayDifficulty: 0, sumAura: 0, denom: 0, n: 0 }));
     const bayesRate = 1;
     const achievementList = {};
     //const priorRate = 1
@@ -66,6 +66,7 @@ function buildTable(olympiads) {
             }
             //const newSum = olympiad.newSum
             olympiad.sumAura = sumAura;
+            //olympiad.displayDifficulty = Math.max(1 - (olympiad.denom) / (olympiad.maxScore * sumAura), 0)
             //const fairness = pearsonCorrelation(olympiad.results, auras)
             //olympiad.fairness = fairness
             //const bayesN = bayesRate * allNames.length / olympiads.length
@@ -136,11 +137,13 @@ function buildTable(olympiads) {
         const sumAura = participants.reduce((a, b) => a + b.aura, 0);
         const difficulty = (N * sum) / (sumAura * (sum + Math.sqrt(N * sum2 - (sum ** 2))));
         olympiad.difficulty = difficulty;
+        olympiad.displayDifficulty = Math.max(1 - (olympiad.denom) / (olympiad.maxScore * sumAura), 0);
+        //olympiad.displayDifficulty = Math.max(1 - olympiad.sum / (olympiad.maxScore * sumAura), 0)
         avgDiff += Math.log(difficulty);
     }
     avgDiff /= newOlympiads.length;
     const k = 1;
-    return { results: Object.fromEntries(Object.entries(results).sort(([_1, a], [_2, b]) => b - a)), olympiads: Object.fromEntries(newOlympiads.map(o => [o.name, { maxScore: o.maxScore, results: o.results, sum: o.sum, sum2: o.sum2, rawDifficulty: o.difficulty, difficulty: 1 / (1 + Math.exp((Math.log(o.difficulty) - avgDiff) * k)) }]).sort(([_1, a], [_2, b]) => (b.difficulty) - a.difficulty)) };
+    return { results: Object.fromEntries(Object.entries(results).sort(([_1, a], [_2, b]) => b - a)), olympiads: Object.fromEntries(newOlympiads.map(o => [o.name, { maxScore: o.maxScore, results: o.results, sum: o.sum, sum2: o.sum2, displayDifficulty: o.displayDifficulty, rawDifficulty: o.difficulty, difficulty: 1 / (1 + Math.exp((Math.log(o.difficulty) - avgDiff) * k)) }]).sort(([_1, a], [_2, b]) => (b.displayDifficulty) - a.displayDifficulty)) };
 }
 export const res = buildTable(ols);
 //# sourceMappingURL=calculate.js.map

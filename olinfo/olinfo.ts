@@ -29,7 +29,7 @@ if (name === null || name === undefined || olympiad === undefined) {
     nameEl.textContent = name
     const apsEl = document.getElementById('aps')!
     const difficultyEl = document.getElementById('difficulty')!
-    difficultyEl.textContent = `Сложность: ${(olympiad.difficulty * 100).toFixed(0)}%`
+    difficultyEl.textContent = `Сложность: ${(olympiad.displayDifficulty * 100).toFixed(0)}%`
     const N = (olympiad.results! as []).length
     const rawDifficulty = olympiad.rawDifficulty!
     const sum = olympiad.sum!

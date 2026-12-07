@@ -40,7 +40,7 @@ body2!.innerHTML = entries2.map(([name, info], i) => {
     <tr class="olympiad">
         <td>${i + 1}</td>
         <td>${name!}</td>
-        <td>${((info as {difficulty: number}).difficulty as number * 100).toFixed(0)}%</td>
+        <td>${((info as {displayDifficulty: number}).displayDifficulty as number * 100).toFixed(0)}%</td>
     </tr>
     `
 }).join('\n')
