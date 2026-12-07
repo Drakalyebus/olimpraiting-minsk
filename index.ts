@@ -13,7 +13,7 @@ const entries = Object.entries(res.results)
 body!.innerHTML = entries.map(([name, aura], i) => {
     allNames.push(name!)
     return `
-    <tr class="user ${aura as number > 1 ? 'green' : (aura === 1 ? 'yellow' : 'red')}">
+    <tr class="user ${Math.round(aura as number * 100) === 0 ? 'invisible': ''} ${Math.round(aura as number * 100) > 100 ? 'green' : (Math.round(aura as number * 100) === 100 ? 'yellow' : 'red')}">
         <td>${i + 1}</td>
         <td>${name!}</td>
         <td>${Math.round(aura as number * 100)}</td>

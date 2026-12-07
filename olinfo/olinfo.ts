@@ -20,6 +20,10 @@ back.onclick = () => {
 if (name === null || name === undefined || olympiad === undefined) {
     backHandler()
 } else {
+    function reSoftplus(y: number) {
+        return Math.log(Math.expm1(y))
+        //return Math.log(y) / 0.1
+    }
     document.title = name
     const nameEl = document.getElementById('name')!
     nameEl.textContent = name
@@ -32,13 +36,19 @@ if (name === null || name === undefined || olympiad === undefined) {
     const sum2 = olympiad.sum2!
     const avgAps = N / (rawDifficulty * (sum + Math.sqrt(N * sum2 - (sum ** 2))));
     const allUsers = Object.entries(cache.results!) as unknown as [string, number][]
+    const max = document.getElementById('max')!
     apsEl.textContent = `Мощь/балл: ${(avgAps * 100).toFixed(1)}`
     const body = document.getElementById('body')!
     const results = olympiad.results! as {name: string, score: number}[]
     const users = results.map(r => allUsers.find(u => r.name === u[0]))
+    const maxScore = olympiad.maxScore!
+    max.textContent = `Макс. балл: ${maxScore}`
     const predicts = users.map(u => {
         const aura = u![1]
+        //const zScore = aura * rawDifficulty 
         const score = (aura * rawDifficulty * (sum + Math.sqrt(N * sum2 - (sum ** 2)))) / N
+        //const z1 = reSoftplus(zScore)
+        //const score = (sum + z1 * Math.sqrt(N * sum2 - (sum ** 2))) / N
         return Math.round(score)
     })
     const totalResults = results.map((r, i) => ({...r, name: users[i]![0], aura: users[i]![1], predict: predicts[i]}))
@@ -63,7 +73,7 @@ if (name === null || name === undefined || olympiad === undefined) {
     // })
     const allNames: string[] = []
     body!.innerHTML = totalResults.map((r, i) => {
-        const predict = r.predict!
+        const predict = Math.min(r.predict!, maxScore)
         const score = r.score!
         const diff = score - predict
         allNames.push(r.name!)
@@ -104,7 +114,7 @@ if (name === null || name === undefined || olympiad === undefined) {
             return
         }
         const possibleName = allNames.filter(n => n.toLowerCase().includes(req))
-        console.log(possibleName)
+        //console.log(possibleName)
         const bestMatch = possibleName[0]
         if (bestMatch === undefined) {
             return

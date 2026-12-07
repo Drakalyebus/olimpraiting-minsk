@@ -183,6 +183,7 @@ body {
     font-weight: 600;
     color: var(--text-muted);
     border-right: 1px solid var(--border-color);
+    font-variant-numeric: tabular-nums;
 }
 
 /* Стилизация имени (2-й столбец) */
@@ -692,4 +693,8 @@ input[type="text"]:focus {
     max-width: 500px;
     top: 1vh;
     z-index: 100;
+}
+
+.invisible {
+    display: none;
 }
