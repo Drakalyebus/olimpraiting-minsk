@@ -29,7 +29,7 @@ else {
     auraEl.textContent = Math.round(user * 100).toString();
     const body = document.getElementById('body');
     const entries = Object.entries(cache.olympiads);
-    const achievements = entries.map(e => ({ name: e[0], place: e[1].results.findIndex(r => r.name === name), n: e[1].results.length, difficulty: e[1].difficulty, rawDifficulty: e[1].rawDifficulty, sum: e[1].sum, sum2: e[1].sum2 })).filter(e => e.place !== -1);
+    const achievements = entries.map(e => ({ name: e[0], place: e[1].results.findIndex(r => r.name === name), n: e[1].results.length, displayDifficulty: e[1].displayDifficulty, rawDifficulty: e[1].rawDifficulty, sum: e[1].sum, sum2: e[1].sum2 })).filter(e => e.place !== -1);
     const scores = achievements.map(a => {
         const olympiad = entries.find(o => o[0] === a.name)[1];
         return [olympiad.results[a.place].score, olympiad.maxScore, olympiad.results.length];
@@ -62,7 +62,7 @@ else {
                 <td>${score}/${a.maxScore}</td>
                 <td>${predict}</td>
                 <td>${a.place + 1}/${a.total}</td>
-                <td>${(a.difficulty * 100).toFixed(0)}%</td>
+                <td>${(a.displayDifficulty * 100).toFixed(0)}%</td>
             </tr>
             `;
     }).join('\n');
