@@ -78,7 +78,7 @@ if (name === null || name === undefined || olympiad === undefined) {
         const diff = score - predict
         allNames.push(r.name!)
         return `
-            <tr class="user ${diff as number > 0 ? 'green' : (diff === 0 ? 'yellow' : 'red')}">
+            <tr class="user ${(Math.round(r.aura as number * 100) === 0 && score === 0) ? 'invisible' : ''} ${diff as number > 0 ? 'green' : (diff === 0 ? 'yellow' : 'red')}">
                 <td>${i + 1}</td>
                 <td>${r.name!}</td>
                 <td>${score}</td>
