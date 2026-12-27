@@ -18,7 +18,7 @@ function buildTable(olympiads: Olympiad[]) {
     const epochs = 1000000
     const rate = 0.1
     const newOlympiads = olympiads.map(o => ({...o, results: o.results.sort((a, b) => b.score - a.score), newSum: 0, difficulty: 0.5, sum: 0, sum2: 0, displayDifficulty: 0, sumAura: 0, denom: 0, n: 0}))
-    const bayesRate = 1
+    const bayesRate = 2
     const achievementList: { [key: string]: any } = {}
     //const priorRate = 1
     //const defWeight = (allNames.length / names.length) * bayesRate
