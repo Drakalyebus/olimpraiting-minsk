@@ -474,6 +474,7 @@ export const olympiads: Olympiad[] = [
         { name: "Долгий Алексей", score: 35 },
         { name: "Лужанский Тимур", score: 35 },
         { name: "Варвашеня Александр", score: 35 },
+        { name: "Зубик Арсений", score: 34 },
         { name: "Шарапа Илья", score: 33 },
         { name: "Шамов Иван", score: 33 },
         { name: "Царикевич Лада", score: 32 },
