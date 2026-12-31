@@ -12,7 +12,7 @@ function buildTable(olympiads) {
     const names = [...new Set(allNames)];
     const results = Object.fromEntries(names.map(name => [name, 1]));
     const epochs = 1000000;
-    const rate = 0.1;
+    const rate = 1;
     const newOlympiads = olympiads.map(o => ({ ...o, results: o.results.sort((a, b) => b.score - a.score), newSum: 0, difficulty: 0.5, sum: 0, sum2: 0, displayDifficulty: 0, sumAura: 0, denom: 0, n: 0 }));
     const bayesRate = 2;
     const achievementList = {};
@@ -82,6 +82,7 @@ function buildTable(olympiads) {
             let aura = results[name];
             achievementList[name] ??= newOlympiads.map(o => ({ olympiad: o, score: o.results.find(r => r.name === name)?.score })).filter(o => o.score !== null && o.score !== undefined);
             const achievements = achievementList[name];
+            //const nonActual = achievements.filter((a: {olympiad: {actual: boolean}}) => a.olympiad.actual === true)
             let sumAura = 0;
             let sumWeights = 0;
             for (let achievement of achievements) {
@@ -99,6 +100,11 @@ function buildTable(olympiads) {
                 //const predict = (aura * difficulty * (sum + Math.sqrt(N * sum2 - (sum ** 2)))) / N
                 //const currentWeight = (achievement.olympiad.sumAura - aura!) / (achievement.olympiad.n! - 1)
                 const currentWeight = ((achievement.olympiad.sumAura - aura) / (achievement.olympiad.n - 1)); // * Math.log(achievement.olympiad.n!) //((achievement.olympiad.sumAura - aura!) / (achievement.olympiad.n! - 1))
+                if (achievement.olympiad.actual === false) {
+                    sumAura += (Math.log1p(aura) * bayesRate + Math.log1p(currentAura) * currentWeight) / (bayesRate + currentWeight) * currentWeight;
+                    sumWeights += currentWeight;
+                    continue;
+                }
                 sumAura += Math.log1p(currentAura) * currentWeight;
                 sumWeights += currentWeight;
             }
@@ -139,11 +145,11 @@ function buildTable(olympiads) {
         olympiad.difficulty = difficulty;
         olympiad.displayDifficulty = Math.max(1 - (olympiad.denom) / (olympiad.maxScore * sumAura), 0);
         //olympiad.displayDifficulty = Math.max(1 - olympiad.sum / (olympiad.maxScore * sumAura), 0)
-        avgDiff += Math.log(difficulty);
+        avgDiff += (olympiad.actual ? 1 : 0) * Math.log(difficulty);
     }
-    avgDiff /= newOlympiads.length;
+    avgDiff /= newOlympiads.filter(o => o.actual === true).length;
     const k = 1;
-    return { results: Object.fromEntries(Object.entries(results).sort(([_1, a], [_2, b]) => b - a)), olympiads: Object.fromEntries(newOlympiads.map(o => [o.name, { maxScore: o.maxScore, results: o.results, sum: o.sum, sum2: o.sum2, displayDifficulty: o.displayDifficulty, rawDifficulty: o.difficulty, difficulty: 1 / (1 + Math.exp((Math.log(o.difficulty) - avgDiff) * k)) }]).sort(([_1, a], [_2, b]) => (b.displayDifficulty) - a.displayDifficulty)) };
+    return { results: Object.fromEntries(Object.entries(results).sort(([_1, a], [_2, b]) => b - a)), olympiads: Object.fromEntries(newOlympiads.map(o => [o.name, { maxScore: o.maxScore, results: o.results, sum: o.sum, sum2: o.sum2, displayDifficulty: o.displayDifficulty, rawDifficulty: o.difficulty, actual: o.actual, difficulty: 1 / (1 + Math.exp((Math.log(o.difficulty) - avgDiff) * k)) }]).sort(([_1, a], [_2, b]) => (b.displayDifficulty) - a.displayDifficulty)) };
 }
 export const res = buildTable(ols);
 //# sourceMappingURL=calculate.js.map

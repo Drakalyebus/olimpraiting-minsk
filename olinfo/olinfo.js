@@ -23,7 +23,7 @@ else {
     }
     document.title = name;
     const nameEl = document.getElementById('name');
-    nameEl.textContent = name;
+    nameEl.innerHTML = `${name}${olympiad.actual ? '' : '<span class="info"> Учитывается слабее</span>'}`;
     const apsEl = document.getElementById('aps');
     const difficultyEl = document.getElementById('difficulty');
     difficultyEl.textContent = `Сложность: ${(olympiad.displayDifficulty * 100).toFixed(0)}%`;

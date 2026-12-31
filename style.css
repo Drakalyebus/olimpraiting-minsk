@@ -698,3 +698,8 @@ input[type="text"]:focus {
 .invisible {
     display: none;
 }
+
+span.info {
+    color: var(--blue-text);
+    font-style: italic;
+}

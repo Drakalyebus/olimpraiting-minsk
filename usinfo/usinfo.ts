@@ -32,7 +32,7 @@ if (name === null || name === undefined || user === undefined) {
     auraEl.textContent = Math.round((user as number) * 100).toString()
     const body = document.getElementById('body')!
     const entries = Object.entries(cache.olympiads!)
-    const achievements = entries.map(e => ({name: e[0], place: (e[1] as {results: []}).results.findIndex(r => (r as {name: string}).name === name), n: (e[1] as {results: []}).results.length, displayDifficulty: (e[1] as {displayDifficulty: number}).displayDifficulty, rawDifficulty: (e[1] as {rawDifficulty: number}).rawDifficulty, sum: (e[1] as {sum: number}).sum, sum2: (e[1] as {sum2: number}).sum2})).filter(e => e.place !== -1)
+    const achievements = entries.map(e => ({name: e[0], place: (e[1] as {results: []}).results.findIndex(r => (r as {name: string}).name === name), n: (e[1] as {results: []}).results.length, displayDifficulty: (e[1] as {displayDifficulty: number}).displayDifficulty, actual: (e[1] as {actual: boolean}).actual, rawDifficulty: (e[1] as {rawDifficulty: number}).rawDifficulty, sum: (e[1] as {sum: number}).sum, sum2: (e[1] as {sum2: number}).sum2})).filter(e => e.place !== -1)
     const scores = achievements.map(a => {
         const olympiad = entries.find(o => o[0] === a.name)![1]
         return [((olympiad as {results: []}).results[a.place]! as {score: number}).score, ((olympiad as {maxScore: number})).maxScore, (olympiad as {results: []}).results.length]
@@ -61,7 +61,7 @@ if (name === null || name === undefined || user === undefined) {
         const diff = score - predict
         return `
             <tr class="olympiad ${diff as number > 0 ? 'green' : (diff === 0 ? 'yellow' : 'red')}">
-                <td>${a.name!}</td>
+                <td>${a.name!}${a.actual ? '' : '<span class="info"> Учитывается слабее</span>'}</td>
                 <td>${score}/${a.maxScore!}</td>
                 <td>${predict}</td>
                 <td>${a.place! + 1}/${a.total!}</td>

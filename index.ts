@@ -39,7 +39,7 @@ body2!.innerHTML = entries2.map(([name, info], i) => {
     return `
     <tr class="olympiad">
         <td>${i + 1}</td>
-        <td>${name!}</td>
+        <td>${name!}${(info as {actual: boolean}).actual ? '' : '<span class="info"> Учитывается слабее</span>'}</td>
         <td>${((info as {displayDifficulty: number}).displayDifficulty as number * 100).toFixed(0)}%</td>
     </tr>
     `

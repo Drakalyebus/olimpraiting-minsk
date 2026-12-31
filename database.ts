@@ -1,6 +1,7 @@
 export type Olympiad = {
     name: string
     maxScore: number
+    actual: boolean
     results: {
         name: string
         score: number
@@ -11,6 +12,7 @@ export const olympiads: Olympiad[] = [
     {
         name: "Мини олимпиада (41)",
         maxScore: 35,
+        actual: false,
         results: [
             { name: "Зубко Анна", score: 29 },
             { name: "Числов Дмитрий", score: 29 },
@@ -30,6 +32,7 @@ export const olympiads: Olympiad[] = [
     {
         name: "Школьная (41)",
         maxScore: 28,
+        actual: false,
         results: [
             { name: "Маркевич Андрей", score: 22 },
             { name: "Шулейко Георгий", score: 18 },
@@ -43,13 +46,13 @@ export const olympiads: Olympiad[] = [
             { name: "Зубко Анна", score: 7 },
             { name: "Вороненко Олег", score: 7 },
             { name: "Пашкевич Тимофей", score: 3 },
-            { name: "Канивец Алексей", score: 3 },
+            //{ name: "Канивец Алексей", score: 3 },
             { name: "Афоненко Артём", score: 1 },
             { name: "Гарбачёнок Ярослав", score: 1 },
             { name: "Шарапа Илья", score: 1 },
             { name: "Козлова Ксения", score: 1 },
             { name: "Кондратенко Григорий", score: 0 },
-            { name: "Бинцарович Фёдор", score: 0 },
+            //{ name: "Бинцарович Фёдор", score: 0 },
             { name: "Астрашевская Варвара", score: 0 },
             { name: "Шалевич Кирилл", score: 0 },
             { name: "Луценко Максим", score: 0 },
@@ -59,43 +62,10 @@ export const olympiads: Olympiad[] = [
             { name: "Рапинчук Константин", score: 0 },
         ]
     },
-    // {
-    //     name: "Соц опрос",
-    //     results: [
-    //         { name: "Числов Дмитрий", score: 5.6 },
-    //         { name: "Маслюков Артём", score: 5.333333 },
-    //         { name: "Савенков Мирон", score: 5.2 },
-    //         { name: "Зубко Анна", score: 4.866667 },
-    //         { name: "Маркевич Андрей", score: 4.8 },
-    //         { name: "Мурзин Григорий", score: 4.733333 },
-    //         { name: "Артюгин Михаил", score: 4.666667 },
-    //         { name: "Шутро Никита", score: 4.333333 },
-    //         { name: "Шамов Иван", score: 4.333333 },
-    //         { name: "Шевцов Михаил", score: 4.266667 },
-    //         { name: "Вороненко Олег", score: 4.266667 },
-    //         { name: "Злобин Андрей", score: 4.25 },
-    //         { name: "Мороз Захар", score: 4.166667 },
-    //         { name: "Шулейко Георгий", score: 4 },
-    //         { name: "Кивейша Назар", score: 3.916667 },
-    //         { name: "Жабко Никита", score: 3.866667 },
-    //         { name: "Анцух Кирилл", score: 3.666667 },
-    //         { name: "Лужанский Тимур", score: 3.416667 },
-    //         { name: "Долгий Алексей", score: 3.3 },
-    //         { name: "Якута Нина", score: 3.166667 },
-    //         { name: "Дорошко Павел", score: 3 },
-    //         { name: "Воронович Фёдор", score: 3 },
-    //         { name: "Луценко Максим", score: 2.933333 },
-    //         { name: "Кохова Таисия", score: 2.916667 },
-    //         { name: "Шарапа Илья", score: 2.6 },
-    //         { name: "Немченко Вадим", score: 2.416667 },
-    //         { name: "Верешня Илья", score: 2.416667 },
-    //         { name: "Шалевич Кирилл", score: 2.266667 },
-    //         { name: "Власова Диана", score: 2.2 },
-    //     ]
-    // },
     {
         name: "Школьная (50)",
         maxScore: 30,
+        actual: false,
         results: [
             { name: "Маслюков Артём", score: 30 },
 { name: "Злобин Андрей", score: 30 },
@@ -118,6 +88,7 @@ export const olympiads: Olympiad[] = [
     {
     name: "Тургор базовый",
     maxScore: 23,
+    actual: true,
     results: [
         { name: "Числов Дмитрий", score: 14 },
         { name: "Маслюков Артём", score: 13 },
@@ -298,6 +269,7 @@ export const olympiads: Olympiad[] = [
     {
     name: "Интернет-олимпиада (очный этап)",
     maxScore: 28,
+    actual: true,
     results: [
         { name: "Зубко Анна", score: 28 },
         { name: "Маслюков Артём", score: 21 },
@@ -318,6 +290,7 @@ export const olympiads: Olympiad[] = [
     {
     name: "Тургор сложный",
     maxScore: 50,
+    actual: true,
     results: [
         { name: "Шутро Альберт", score: 24 },
         { name: "Маслюков Артём", score: 12 },
@@ -453,6 +426,7 @@ export const olympiads: Olympiad[] = [
     {
         name: "Район",
         maxScore: 56,
+        actual: true,
         results: [
             { name: "Шутро Альберт", score: 49 },
         { name: "Кивейша Назар", score: 49 },
@@ -533,6 +507,7 @@ export const olympiads: Olympiad[] = [
     {
     name: "ММО",
     maxScore: 24,
+    actual: true,
     results: [
         { name: "Шутро Альберт", score: 18 },
         { name: "Маслюков Артём", score: 17 },

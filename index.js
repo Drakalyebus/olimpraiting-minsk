@@ -35,7 +35,7 @@ body2.innerHTML = entries2.map(([name, info], i) => {
     return `
     <tr class="olympiad">
         <td>${i + 1}</td>
-        <td>${name}</td>
+        <td>${name}${info.actual ? '' : '<span class="info"> Учитывается слабее</span>'}</td>
         <td>${(info.displayDifficulty * 100).toFixed(0)}%</td>
     </tr>
     `;

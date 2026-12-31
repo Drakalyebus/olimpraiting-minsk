@@ -1,6 +1,7 @@
 export type Olympiad = {
     name: string;
     maxScore: number;
+    actual: boolean;
     results: {
         name: string;
         score: number;
